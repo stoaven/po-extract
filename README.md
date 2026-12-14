@@ -32,7 +32,7 @@ git push
 
 ```bash
 cd /opt
-git clone git@github.com:stoaven/poExtract.git
+git clone git@github.com:stoaven/po-extract.git
 ```
 
 如果代码已经在服务器上（比如之前用 `run.sh` 跑过的那份），直接进入那个目录 `git pull` 即可，
@@ -49,7 +49,7 @@ pkill -f "webapp.py" || true
 ### 4. 执行部署脚本
 
 ```bash
-cd /opt/poExtract
+cd /opt/po-extract
 sudo bash deploy/install_centos.sh
 ```
 
@@ -81,7 +81,7 @@ systemctl is-enabled poextract    # 确认开机自启，输出 enabled
 ## 更新代码
 
 ```bash
-cd /opt/poExtract
+cd /opt/po-extract
 git pull
 sudo bash deploy/install_centos.sh
 ```
@@ -97,7 +97,7 @@ cd ~/Desktop/bo
 tar czf - --exclude=.git --exclude=.DS_Store --exclude=.claude --exclude=__pycache__ \
   --exclude='*.pdf' --exclude='*.json' --exclude='*.xlsx' \
   --exclude=webapp/uploads --exclude=webapp/outputs . \
-  | ssh root@服务器IP 'mkdir -p /opt/poExtract && tar xzf - -C /opt/poExtract'
+  | ssh root@服务器IP 'mkdir -p /opt/po-extract && tar xzf - -C /opt/po-extract'
 ```
 
 然后继续执行上面的第 3、4 步。

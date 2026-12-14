@@ -5,7 +5,7 @@ set -euo pipefail
 # 用法:
 #   sudo bash deploy/install_centos.sh
 # 可选环境变量覆盖:
-#   PORT=33446 WORKERS=2 SERVICE_NAME=poextract \
+#   PORT=33446 WORKERS=2 SERVICE_NAME=po-extract \
 #   PYTHON_BIN=/opt/miniconda3/envs/bo/bin/python SKIP_PIP=0 \
 #   sudo -E bash deploy/install_centos.sh
 
@@ -20,7 +20,7 @@ if [ ! -f "$APP_DIR/webapp.py" ]; then
   exit 1
 fi
 
-SERVICE_NAME="${SERVICE_NAME:-poextract}"
+SERVICE_NAME="${SERVICE_NAME:-po-extract}"
 PORT="${PORT:-33446}"
 WORKERS="${WORKERS:-2}"
 SKIP_PIP="${SKIP_PIP:-0}"

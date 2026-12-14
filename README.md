@@ -57,7 +57,7 @@ sudo bash deploy/install_centos.sh
 
 1. 使用 `/opt/miniconda3/envs/bo/bin/python` 作为运行环境（要求 Python >= 3.9）。
 2. 把 `requirements.txt` 里缺的依赖装进这个环境（主要是 `uvicorn` 和 `a2wsgi`）。
-3. 生成 `/etc/systemd/system/poextract.service`，服务名是 `poextract`。
+3. 生成 `/etc/systemd/system/po-extract.service`，服务名是 `po-extract`。
 4. 在 firewalld 里放行 33446/tcp（firewalld 没运行则跳过）。
 5. 启动服务并设置开机自启，最后访问一次 `http://127.0.0.1:33446/` 做健康检查。
 
@@ -70,12 +70,12 @@ sudo bash deploy/install_centos.sh
 ## 日常管理
 
 ```bash
-systemctl status poextract        # 查看状态
-systemctl restart poextract       # 重启
-systemctl stop poextract          # 停止
-systemctl disable poextract       # 取消开机自启
-journalctl -u poextract -f        # 实时看日志
-systemctl is-enabled poextract    # 确认开机自启，输出 enabled
+systemctl status po-extract        # 查看状态
+systemctl restart po-extract       # 重启
+systemctl stop po-extract          # 停止
+systemctl disable po-extract       # 取消开机自启
+journalctl -u po-extract -f        # 实时看日志
+systemctl is-enabled po-extract    # 确认开机自启，输出 enabled
 ```
 
 ## 更新代码
@@ -107,14 +107,14 @@ tar czf - --exclude=.git --exclude=.DS_Store --exclude=.claude --exclude=__pycac
 在脚本前加环境变量即可覆盖默认值：
 
 ```bash
-PORT=33447 WORKERS=4 SERVICE_NAME=poextract2 sudo -E bash deploy/install_centos.sh
+PORT=33447 WORKERS=4 SERVICE_NAME=po-extract2 sudo -E bash deploy/install_centos.sh
 ```
 
 | 变量 | 默认值 | 说明 |
 | --- | --- | --- |
 | `PORT` | `33446` | 监听端口 |
 | `WORKERS` | `2` | Uvicorn 进程数 |
-| `SERVICE_NAME` | `poextract` | systemd 服务名 |
+| `SERVICE_NAME` | `po-extract` | systemd 服务名 |
 | `PYTHON_BIN` | 自动探测 | 指定 Python 解释器 |
 | `SKIP_PIP` | `0` | 设为 `1` 跳过依赖安装 |
 

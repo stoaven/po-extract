@@ -16,7 +16,6 @@ Icon
 *.pdf
 *.json
 *.xlsx
-!Booking Form - Air.xlsx
 
 # Webapp 上传与输出
 webapp/uploads/

@@ -1,0 +1,19 @@
+[Unit]
+Description=PO Extract Web Service (PDF to Excel, Uvicorn)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=root
+Group=root
+WorkingDirectory=/opt/poExtract
+Environment="PYTHONUNBUFFERED=1"
+ExecStart=/opt/miniconda3/envs/bo/bin/python -m uvicorn webapp:app --interface wsgi --host 0.0.0.0 --port 33446 --workers 2
+Restart=always
+RestartSec=5
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target
